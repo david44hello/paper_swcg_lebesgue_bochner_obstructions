@@ -2,7 +2,12 @@
 
 Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
 
-Version 1.00 (December 6, 2026). *(Zenodo DOI and Hexagon Math links will be added here once published.)*
+Version 1.00 (December 6, 2026).
+
+## Persistent Identifiers
+
+- **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24918231
+- **Zenodo (v1.00):** https://doi.org/10.5281/zenodo.24918232
 
 ## Abstract
 
