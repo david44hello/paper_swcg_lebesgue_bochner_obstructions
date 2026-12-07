@@ -6,6 +6,7 @@ Version 1.00 (December 6, 2026).
 
 ## Persistent Identifiers
 
+- **Hexagon Math:** https://hexagonmath.org/2612.00660
 - **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24918231
 - **Zenodo (v1.00):** https://doi.org/10.5281/zenodo.24918232
 
