@@ -181,8 +181,12 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending independent statement audit of the three Theorem 1.2 targets and full cold verification
-    receipts (cold build, PrintAxioms, kernel replay, and sandboxed lake comparator).
+    Independent Google Gemini sessions checked all eight statements against the paper. The cold
+    build and 42 named axiom reports passed. A separate probe covered 44 public theorems. All
+    seven export checker runs passed, including Lean default and paranoid modes, lean4lean,
+    con-leche, con-ron, bundled NanoDa and standalone NanoDa 0.4.32. The two NanoDa runs use the
+    same implementation. Comparator accepted the eight selected results in standard, external
+    NanoDa 0.4.32 and paranoid modes.
 alignment:
   namespace: Talagrand
   statements:

@@ -69,9 +69,22 @@ Recorded honestly in `CLAIM_MAP.tsv`:
 - **Theorem 1.3** (Mackey duals, projective tensor products, separable WCG + WSC examples);
 - **Conjecture 9.1** and **Appendix A** (**Propositions A.1, A.2, A.4**, **Corollary A.3**).
 
-## 4. Verification
+## Verification
 
-Run `bash scripts/check.sh` to verify frozen statement hashes, zero forbidden keywords, full build,
-and all `42` named axiom reports in `PrintAxioms.lean`. Run `bash scripts/kernel_replay.sh` for
-six-checker kernel export replay, and `lake comparator --config=comparator.json` for standalone
-statement comparison of all `8` headline targets.
+Run `bash scripts/check.sh` in the Lean project to check the frozen hashes,
+build the code and audit the 42 named axiom reports. With Comparator installed,
+run `lake comparator --config=comparator.json` for the selected statements.
+The proof files use only the standard axioms `propext`, `Classical.choice` and
+`Quot.sound`. The eight placeholders in `RegistryChallenge.lean`
+mark the statements for comparison.
+
+The cold build passed with zero errors and some warnings. A separate axiom
+probe covered all 44 public library theorems.
+Comparator accepted all eight results in standard, external NanoDa 0.4.32 and
+paranoid modes.
+
+The library replay produced 40,616 export records. All seven export checker
+runs passed. The script `bash scripts/kernel_replay.sh` runs Lean in default
+and paranoid modes, lean4lean, bundled NanoDa, con-leche and con-ron.
+Standalone NanoDa 0.4.32 checked the same export separately. The two NanoDa
+runs use the same implementation.
