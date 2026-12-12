@@ -2,13 +2,6 @@
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
   "theorem_names": [
-    "Talagrand.sampled_lp",
-    "Talagrand.branch_dual_l1",
-    "Talagrand.separable_schur_generators",
-    "Talagrand.independent_and_aligned",
-    "Talagrand.lebesgue_nonembedding",
-    "Talagrand.exact_submeasure",
-    "Talagrand.uniform_coordinate",
     "Talagrand.sigma_finite_nonembedding"
   ],
   "definition_names": [],

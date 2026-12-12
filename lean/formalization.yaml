@@ -1,36 +1,14 @@
 version: v0.4
 project:
-  name: >-
-    Non-Embeddability of p-Talagrand Lebesgue-Bochner Spaces into SCWCG and SWCG Banach Spaces
-    Across Non-Purely-Atomic Sigma-Finite Measures
+  name: Nonembedding of Bochner spaces of Talagrand duals for non-purely-atomic measures
   description: >-
-    A 100% unconditional Lean 4.35.0 formalization of forty-two theorems across eighteen zero-sorry
-    proof modules (lean/Talagrand.lean, 16 submodules under lean/Talagrand/, and
-    lean/RegistrySolution.lean; 20 .lean files total) from "Rearrangement and Coupling Obstructions
-    to Strong Weak Compact Generation in Lebesgue-Bochner Spaces" (Dave Goel, v1.00, 20 pp.). The
-    standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 143 lines, 8 deliberate
-    statement-side sorry placeholders) compares eight 100% unconditional headline theorems over real
-    or complex scalars with exact definition matching strictly on Lean's three standard axioms
-    (propext, Classical.choice, Quot.sound): (1) Section 3 admissible level-sample contraction on
-    the completed p-Talagrand dyadic-tree space E_p (sampled_lp); (2) Theorem 1.1 isometric l^1
-    sequence along every infinite dyadic branch in the continuous dual E_p* (branch_dual_l1);
-    (3) Lemma 3.2(3) norm-compact strong generator for weakly compact and conditionally weakly
-    compact sets in any separable Schur Banach space (separable_schur_generators); (4)-(5) Theorem
-    1.1 diagonal-escape array in the Bochner space L^1([0,1], E_p*) and full finite-exponent
-    non-embeddability into any SCWCG or SWCG Banach space for all 1 <= p < infinity
-    (independent_and_aligned, lebesgue_nonembedding); and (6)-(8) Theorem 1.2 Sierpinski
-    divisibility for splittable finite measures, uniform [0,1] coordinate on any splittable
-    probability space, and non-embeddability of L^1(mu, E_p*) into any SCWCG or SWCG Banach space
-    for every non-purely-atomic sigma-finite measure mu (exact_submeasure, uniform_coordinate,
-    sigma_finite_nonembedding). Thirty-four supporting unconditional theorems in lean/Talagrand/
-    establish the exact finite-support subtree-maxima norm formula, disjoint-cover characterization
-    of pure atomicity, bidual level-moment estimate, and Proposition 8.2 single-marginal weak-star
-    concentration and bounded-continuous weak convergence on the dual unit ball. The paper's
-    measure-algebra Baire-category rearrangement proof (Lemma 2.1, Theorem 1.4, Theorem 1.5, Lemma
-    8.1), proving that E_p* itself is separable Schur (Lemma 3.1, Lemma 3.2(1)-(2), Lemma 3.3), the
-    p = infinity stability endpoint, purely atomic sufficiency of Theorem 1.2, Theorem 1.3,
-    Conjecture 9.1, and Appendix A (Propositions A.1, A.2, A.4, Corollary A.3) are NOT formalized
-    in Lean.
+    Over the real or complex scalars, let 1 <= p < infinity and let mu be a sigma-finite
+    positive measure that is not purely atomic. There is no continuous linear map bounded below
+    by a positive constant from L^1(mu, E_p*) into a Banach space that is strongly weakly
+    compactly generated (SWCG) or strongly conditionally weakly compactly generated (SCWCG).
+    Here E_p* is the continuous dual of the p-Talagrand space. The comparison proves the two
+    implications (2) and (3) each imply (4) in Theorem 1.2 by contraposition. The purely atomic
+    converse and the infinite endpoint lie outside this result.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -129,23 +107,11 @@ sources:
 status:
   completeness: partial
   scope: >-
-    Compares eight 100% unconditional headline theorems in lean/RegistryChallenge.lean (143 lines,
-    8 deliberate statement-side sorry placeholders) and lean/RegistrySolution.lean spanning the
-    p-Talagrand tree-norm contraction and dual branch l^1 isometry (sampled_lp, branch_dual_l1),
-    Lemma 3.2(3) separable-Schur strong generators (separable_schur_generators), Theorem 1.1
-    finite-exponent non-embeddability of L^1([0,1], E_p*) into SCWCG and SWCG Banach spaces over R
-    or C (independent_and_aligned, lebesgue_nonembedding), and Theorem 1.2 necessity for every
-    non-purely-atomic sigma-finite measure via Sierpinski splitting and uniform-coordinate transfer
-    (exact_submeasure, uniform_coordinate, sigma_finite_nonembedding), supported by 34 additional
-    unconditional theorems across 16 submodules under lean/Talagrand/ plus root lean/Talagrand.lean
-    and lean/RegistrySolution.lean (18 zero-sorry proof modules across 20 .lean files, 42 public
-    theorems total, including finite_tree_norm, purelyAtomic_iff_disjoint, and Proposition 8.2
-    marginal_concentration and marginal_law; zero external hypotheses, zero errors, zero sorry in
-    proof modules, zero custom Lean axioms, zero native_decide). Does NOT formalize the paper's
-    measure-algebra Baire-category rearrangement proof (Lemma 2.1, Theorem 1.4, Theorem 1.5, Lemma
-    8.1), proving that E_p* itself is separable Schur (Lemma 3.1, Lemma 3.2(1)-(2), Lemma 3.3), the
-    p = infinity endpoint, purely atomic sufficiency in Theorem 1.2, Theorem 1.3, Conjecture 9.1,
-    or Appendix A.
+    Only Talagrand.sigma_finite_nonembedding is compared. This is the necessity direction of
+    Theorem 1.2, including mixed measures. The library has 42 named theorems in its claim map. A
+    separate probe checked 44 declarations, including a generated congruence lemma and a
+    probability-measure instance. The proof files contain no placeholders or additional axioms.
+    RegistryChallenge.lean contains one deliberate statement placeholder.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -156,114 +122,48 @@ automation:
   methods:
   - method: agent
     tool_setup: >-
-      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
-      library (lean/Talagrand/) and standalone challenge and solution statements; a Google Gemini
-      coordinating session integrated the pure Apache-2.0 release branch, unified eight-target
-      Palomar challenge, claim map, audit scripts, and metadata; and an independent verifier
-      session (separate run, zero code authored) audits statements against the frozen v1.00
-      manuscript and independently verifies the cold build, kernel axiom reports, kernel replay,
-      and comparator checks.
+      Under the author's direction, OpenAI Codex wrote the Lean 4.35.0 proofs. Google Gemini
+      integrated the project, and OpenAI Codex prepared the single-target comparison.
+      Independent Google Gemini sessions checked the original statements and proof evidence.
+      Separate OpenAI Codex sessions checked the revised scope and its correspondence with the
+      manuscript.
 fidelity:
   divergences: >-
-    (1) Partial paper scope: Lemma 2.1, Lemma 3.1, Lemma 3.2(1)-(2) for E_p* itself, Lemma 3.3,
-    the p = infinity endpoint of Theorem 1.1, purely atomic sufficiency of Theorem 1.2, Theorem
-    1.3, Theorem 1.4, Theorem 1.5, Lemma 8.1, Conjecture 9.1, and Appendix A (Propositions A.1,
-    A.2, A.4, Corollary A.3) are NOT formalized in Lean.
-    (2) Proof-method difference for Theorem 1.1: lebesgue_nonembedding proves the exact
-    non-embeddability conclusion of Theorem 1.1 via the independent_and_aligned diagonal-escape
-    mechanism (noted in Section 1 of the paper) using circle Haar-measure collision bounds, rather
-    than formalizing the paper's measure-algebra Baire-category rearrangement group G_alg(mu).
-    (3) Explicit Schur hypothesis: separable_schur_generators states Lemma 3.2(3) for any separable
-    Banach space with the Schur property as an explicit hypothesis; showing E_p* itself satisfies
-    that hypothesis sits outside this formalization.
+    The interval obstruction uses the diagonal argument with circle Haar measure. The proof then
+    extracts a finite atomless piece of positive mass and transfers the obstruction by a uniform
+    coordinate and extension by zero. The library gives the finite tree norm formula for finite
+    p. The Schur lemma assumes separability and the Schur property and concludes SWCG and SCWCG
+    separately. Its proof supplies one norm-compact generator for both. Measure division
+    concerns measurable sets S. The uniform coordinate is a measurable real-valued function
+    whose pushforward is Lebesgue measure restricted to [0,1]. No pointwise surjectivity is
+    required. The purely atomic converse, the infinite endpoint and the general rearrangement
+    and coupling theorems remain outside this formalization.
 review:
   status: agent-reviewed
   reviewers:
   - Google Gemini
+  - OpenAI Codex
   notes: >-
-    Independent Google Gemini sessions checked all eight statements against the paper. The cold
-    build and 42 named axiom reports passed. A separate probe covered 44 public theorems. All
-    seven export checker runs passed, including Lean default and paranoid modes, lean4lean,
-    con-leche, con-ron, bundled NanoDa and standalone NanoDa 0.4.32. The two NanoDa runs use the
-    same implementation. Comparator accepted the eight selected results in standard, external
-    NanoDa 0.4.32 and paranoid modes.
+    Independent sessions checked the selected theorem against the v1.00 paper. The revised
+    build passed with 42 named axiom reports. A separate probe covered 44 declarations.
+    Comparator accepted sigma_finite_nonembedding in standard, external NanoDa 0.4.32 and
+    paranoid modes. All seven export checker runs on the unchanged library passed, using Lean
+    default and paranoid modes, lean4lean, con-leche, con-ron, bundled NanoDa and standalone
+    NanoDa 0.4.32. Both NanoDa runs use the same implementation.
 alignment:
   namespace: Talagrand
   statements:
   - source: >-
-      Section 3 (p-Talagrand tree norm): every admissible finite level sample of coordinate
-      evaluations has l^p norm at most the primal norm on the completed space E_p.
-    lean: Talagrand.sampled_lp
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem over R or C for all 1 <= p <= infinity; proved in
-      Talagrand.Tree.
-  - source: >-
-      Theorem 1.1, Section 4 Step 3 (dual branch l^1 isometry): finite linear combinations of dual
-      coordinate functionals along any infinite dyadic branch have norm equal to the l^1 sum of
-      coefficients.
-    lean: Talagrand.branch_dual_l1
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem in Mathlib's continuous dual StrongDual k (Ep k p); proved
-      in Talagrand.Tree.
-  - source: >-
-      Lemma 3.2(3) (separable Schur strong generators): every separable Schur Banach space over R
-      or C is both SWCG and SCWCG (strongly generated by a norm-compact set).
-    lean: Talagrand.separable_schur_generators
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem with the Schur property as an explicit hypothesis; proved
-      in Talagrand.Structure.
-  - source: >-
-      Theorem 1.1 (diagonal-escape array in L^1([0,1], E_p*)): for every 1 <= p < infinity over R
-      or C, constructs an array in Mathlib's Bochner space L^1([0,1], E_p*) whose rows are
-      isometric l^1 sequences and whose late diagonals are all weakly null.
-    lean: Talagrand.independent_and_aligned
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem using circle Haar-measure collision control; proved in
-      Talagrand.Obstruction.
-  - source: >-
-      Theorem 1.1 (finite-exponent non-embeddability): for every 1 <= p < infinity over R or C,
-      L^1([0,1], E_p*) admits no bounded-below continuous linear map into any SCWCG or SWCG Banach
-      space.
-    lean: Talagrand.lebesgue_nonembedding
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem over arbitrary-density target Z via diagonal escape;
-      proved in Talagrand.Obstruction.
-  - source: >-
-      Theorem 1.2 (Sierpinski divisibility for splittable finite measures): every intermediate real
-      mass 0 <= t <= mu.real S is realized by a measurable subset A of S.
-    lean: Talagrand.exact_submeasure
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem for arbitrary measurable spaces; proved in
-      Talagrand.Bisection.
-  - source: >-
-      Theorem 1.2 (uniform [0,1] coordinate on splittable probability spaces): every splittable
-      probability measure admits a measure-preserving map onto restricted Lebesgue measure on
-      [0,1].
-    lean: Talagrand.uniform_coordinate
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem via recursive dyadic bisection; proved in
-      Talagrand.Uniform.
-  - source: >-
-      Theorem 1.2 (necessity for non-purely-atomic sigma-finite measures): for every 1 <= p <
-      infinity over R or C and every non-purely-atomic sigma-finite measure mu, L^1(mu, E_p*)
-      admits no bounded-below continuous linear map into any SCWCG or SWCG Banach space.
+      Theorem 1.2, necessity of (4) for each of (2) and (3). Over the real or complex scalars,
+      let 1 <= p < infinity and let mu be a sigma-finite positive measure that is not purely
+      atomic. There is no continuous linear map bounded below by a positive constant from
+      L^1(mu, E_p*) into a Banach space that is strongly weakly compactly generated (SWCG) or
+      strongly conditionally weakly compactly generated (SCWCG). Here E_p* is the continuous
+      dual of the p-Talagrand space.
     lean: Talagrand.sigma_finite_nonembedding
     module: RegistryChallenge
     status: proved
     note: >-
-      Unconditional pure-Mathlib theorem transferring lebesgue_nonembedding from an extracted
-      atomless piece; proved in Talagrand.Transfer.
+      The hypothesis excludes a countable cover by finite positive atoms up to a null set.
+      The library proves the equivalence with the disjoint formulation. The theorem in
+      Talagrand.Transfer is compared through RegistrySolution.

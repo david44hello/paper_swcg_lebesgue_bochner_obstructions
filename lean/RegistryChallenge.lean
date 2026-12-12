@@ -39,19 +39,6 @@ def treeSpace : Submodule 𝕜 (Ambient 𝕜 p) := (Submodule.span 𝕜 (Set.ran
 abbrev Ep := ↥(treeSpace 𝕜 p)
 abbrev EpDual := StrongDual 𝕜 (Ep 𝕜 p)
 
-def singletonSample (t : Node) : Sample :=
-  ⟨{t},1,by decide,by simpa using (show 1≤t.val.length from List.length_pos_iff.mpr t.property),by simp⟩
-
-def coord (t : Node) : EpDual 𝕜 p :=
-  ((PiLp.proj p (fun _ : ↥(singletonSample t).val => 𝕜) ⟨t,by simp [singletonSample]⟩).comp
-    (lp.evalCLM 𝕜 (Fiber 𝕜 p) ∞ (singletonSample t))).comp (treeSpace 𝕜 p).subtypeL
-
-def pathNode (v : ℕ → Bool) (n : ℕ) : Node :=
-  ⟨List.ofFn (fun i : Fin (n+1) => v i),by intro h; have := congrArg List.length h; simp at this⟩
-
-def weakNull {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (x : ℕ → E) : Prop :=
-  ∀ φ : StrongDual 𝕜 E,Tendsto (fun n => φ (x n)) atTop (𝓝 0)
-
 def weakCauchy {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (x : ℕ → E) : Prop :=
   ∀ φ : StrongDual 𝕜 E,CauchySeq (fun n => φ (x n))
 
@@ -65,46 +52,11 @@ def generated {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (C : Set E
   ∃ G : Set E,C G ∧ ∀ K : Set E,C K → ∀ ε : ℝ,0<ε → ∃ n : ℕ,
     ∀ x∈K,∃ g∈G,‖x-(n:𝕜) • g‖≤ε
 
-theorem sampled_lp (S : Sample) (x : Ep 𝕜 p) :
-    ‖WithLp.toLp p (fun t : ↥S.val => coord 𝕜 p t.val x)‖ ≤ ‖x‖ := by
-  sorry
-
-theorem branch_dual_l1 (v : ℕ → Bool) (I : Finset ℕ) (c : ℕ → 𝕜) :
-    ‖∑ n∈I,c n • coord 𝕜 p (pathNode v n)‖=∑ n∈I,‖c n‖ := by
-  sorry
-
-theorem separable_schur_generators {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
-    [CompleteSpace X] [TopologicalSpace.SeparableSpace X] (schur : ∀ x : ℕ → X,weakNull 𝕜 x → Tendsto x atTop (𝓝 0)) :
-    generated 𝕜 (weakCompact 𝕜 (E := X)) ∧ generated 𝕜 (condCompact 𝕜 (E := X)) := by
-  sorry
-
-theorem independent_and_aligned (hp : p≠∞) :
-    let Y := Lp (EpDual 𝕜 p) 1 (volume.restrict (Set.Icc (0:ℝ) 1))
-    ∃ h : ℕ → ℕ → Y,
-      (∀ j (I : Finset ℕ) (c : ℕ → 𝕜), ‖∑ k∈I,c k • h j k‖=∑ k∈I,‖c k‖) ∧
-      ∀ k : ℕ → ℕ,(∀ n,n≤k n) → weakNull 𝕜 (fun n => h n (k n)) := by
-  sorry
-
-theorem lebesgue_nonembedding (hp : p≠∞) {Z : Type*} [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
-    [CompleteSpace Z] (gen : generated 𝕜 (condCompact 𝕜 (E := Z)) ∨ generated 𝕜 (weakCompact 𝕜 (E := Z))) :
-    ¬∃ (J : Lp (EpDual 𝕜 p) 1 (volume.restrict (Set.Icc (0:ℝ) 1)) →L[𝕜] Z) (a : ℝ),
-      0<a ∧ ∀ y,a*‖y‖≤‖J y‖ := by
-  sorry
-
 end Talagrand
 
 namespace Talagrand
 open Set Filter Finset MeasureTheory
 open scoped Topology ENNReal NNReal Pointwise BigOperators
-
-abbrev intervalMeasure := (volume : Measure ℝ).restrict (Set.Icc 0 1)
-
-section
-variable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]
-
-def splittable : Prop := ∀ S : Set Ω,MeasurableSet S → 0<μ.real S →
-  ∃ A : Set Ω,A⊆S ∧ MeasurableSet A ∧ 0<μ.real A ∧ μ.real A<μ.real S
-end
 
 section
 variable {Ω : Type*} [MeasurableSpace Ω]
@@ -115,20 +67,6 @@ def finiteAtom (μ : Measure Ω) (A : Set Ω) : Prop :=
 
 def purelyAtomic (μ : Measure Ω) : Prop :=
   ∃ C : Set (Set Ω),C.Countable ∧ (∀ s∈C,finiteAtom μ s) ∧ μ (⋃₀ C)ᶜ=0
-end
-
-section
-variable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]
-theorem exact_submeasure (atomless : splittable μ) (S : Set Ω) (meas : MeasurableSet S)
-    (t : ℝ) (non : 0≤t) (bound : t≤μ.real S) :
-    ∃ A : Set Ω,A⊆S ∧ MeasurableSet A ∧ μ.real A=t := by
-  sorry
-end
-
-section
-variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-theorem uniform_coordinate (sp : splittable μ) : ∃ f : Ω → ℝ,MeasurePreserving f μ intervalMeasure := by
-  sorry
 end
 
 section
