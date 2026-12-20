@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-20 12:49:05 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: f5de92786a24c11e5d9b58c84d3a3e2c6de87ce0c947b1a4b04f4880ecb54573
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-20 12:48:59 UTC (signed by DigiCert, serial 0xE7A3F409C7C799E62905BD557B6D088E; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-20 12:49 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #980928 at 2026-12-20 12:57:57 UTC (block hash 00000000000000000001ffef9573ddb3f3bd3aea632b0ef04d03afe9d06394f7; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -57,8 +57,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 f5de92786a24c11e5d9b58c84d3a3e2c6de87ce0c947b1a4b04f4880ecb54573) at 2026-12-20 12:48:59 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_SWCG_Lebesgue_Bochner_obstructions_v2_4546f493.pdf.tsr certifies Goel_SWCG_Lebesgue_Bochner_obstructions_v2_4546f493.pdf (SHA-256 0c9c8bb9991f5f4d93aa931fe5e591ca051f057aeb708f3e9c451613bd18eb52) at 2026-12-20 12:48:59 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 f5de92786a24c11e5d9b58c84d3a3e2c6de87ce0c947b1a4b04f4880ecb54573) — Pending Bitcoin confirmation — submitted 2026-12-20 12:49 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_SWCG_Lebesgue_Bochner_obstructions_v2_4546f493.pdf.ots certifies Goel_SWCG_Lebesgue_Bochner_obstructions_v2_4546f493.pdf (SHA-256 0c9c8bb9991f5f4d93aa931fe5e591ca051f057aeb708f3e9c451613bd18eb52) — Pending Bitcoin confirmation — submitted 2026-12-20 12:49 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 f5de92786a24c11e5d9b58c84d3a3e2c6de87ce0c947b1a4b04f4880ecb54573) — Confirmed in Bitcoin block #980928 at 2026-12-20 12:57:57 UTC (block 00000000000000000001ffef9573ddb3f3bd3aea632b0ef04d03afe9d06394f7).
+- OpenTimestamps (.ots): Goel_SWCG_Lebesgue_Bochner_obstructions_v2_4546f493.pdf.ots certifies Goel_SWCG_Lebesgue_Bochner_obstructions_v2_4546f493.pdf (SHA-256 0c9c8bb9991f5f4d93aa931fe5e591ca051f057aeb708f3e9c451613bd18eb52) — Confirmed in Bitcoin block #980928 at 2026-12-20 12:57:57 UTC (block 00000000000000000001ffef9573ddb3f3bd3aea632b0ef04d03afe9d06394f7).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
