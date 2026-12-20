@@ -13,6 +13,8 @@
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,
   pdftitle={Rearrangement and Coupling Obstructions to Strong Weak Compact Generation in Lebesgue-Bochner Spaces},
   pdfauthor={Dave Goel}]{hyperref}
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
 
 \clubpenalty=10000
 \widowpenalty=10000
@@ -68,14 +70,22 @@
 
 \title{Rearrangement and Coupling Obstructions to\\Strong Weak Compact Generation in Lebesgue--Bochner Spaces}
 \author{Dave Goel}
-\date{First version: December 6, 2026. This version (1.00): December 6, 2026.}
+\date{\href{https://doi.org/10.5281/zenodo.24918232}{First version: December 6, 2026.}\textsuperscript{1}\quad This version: December 20, 2026.}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A classical stability problem of Schl\"uchtermann and Wheeler (1988), recorded as Problem~5.2 in Rodr\'iguez's open problems list (2016), asks whether the Lebesgue--Bochner space $L^1(\mu, X)$ of Bochner-integrable $X$-valued functions inherits the strongly weakly compactly generated (SWCG) property from a Banach space $X$. For Talagrand's dyadic-tree dual $E_2^*$ over $\mathbb{R}$ and probability measures $\mu$, this problem was recently settled negatively via a diagonal-escape construction by Ma~Yicen (November 2026), ruling out embeddability into any strongly conditionally weakly compactly generated (SCWCG) space and establishing a purely-atomic dichotomy. Working independently, we introduce a Baire-category rearrangement method in the complete metric group of measure-preserving automorphisms of the measure algebra. For an arbitrary Banach space $X$ over $\mathbb{R}$ or $\mathbb{C}$, we prove general rearrangement and coupling-stability obstructions forced by embeddability of $L^1([0,1], X)$ into any SCWCG or SWCG space: every joint coupling $(h_n)$ of a sequence of Borel probability laws on $B_X$ (with separable supports) whose independent realization is relatively weakly compact in $L^1$ must remain conditionally (respectively, relatively) weakly compact. Applied to the entire finite-exponent family of $p$-Talagrand dyadic-tree duals $E_p^*$ ($1 \le p < \infty$) over both $\mathbb{R}$ and $\mathbb{C}$, this establishes an exact purely-atomic dichotomy for every $\sigma$-finite positive measure $\mu$: $L^1(\mu, E_p^*)$ is SWCG, or even embeds into an SCWCG space, if and only if $\mu$ is purely atomic, contrasting sharply with full stability at $p=\infty$ ($E_\infty^* = \ell^1(\mathcal{T})$ on the binary tree $\mathcal{T}$). Yet for our independent $E_p^*$-valued test sequence, the individual marginal laws converge weak-star to the Dirac mass $\delta_0$ on the unit ball of the bidual $(E_p^*)^{**}$, showing that the obstruction is strictly multi-marginal. As consequences, we obtain non-metrizable Mackey duals, projective tensor product non-stability, and separable weakly compactly generated (WCG), weakly sequentially complete examples outside SCWCG.
+A classical stability problem of Schl\"uchtermann and Wheeler (1988), recorded as Problem~5.2 in Rodr\'iguez's open problems list (2016), asks whether the Lebesgue--Bochner space $L^1(\mu, X)$ of Bochner-integrable $X$-valued functions inherits the strongly weakly compactly generated (SWCG) property from a Banach space $X$. For Talagrand's dyadic-tree dual $E_2^*$ over $\mathbb{R}$ and probability measures $\mu$, this problem was recently settled negatively via a diagonal-escape construction by Ma~Yicen (November 2026), ruling out embeddability into any strongly conditionally weakly compactly generated (SCWCG) space and establishing a purely-atomic dichotomy. Working independently, we introduce a Baire-category rearrangement method in the complete metric group of measure-preserving automorphisms of the measure algebra. For an arbitrary Banach space $X$ over $\mathbb{R}$ or $\mathbb{C}$, we prove general rearrangement and coupling-stability obstructions forced by embeddability of $L^1([0,1], X)$ into any SCWCG or SWCG space: every joint coupling $(h_n)$ of a sequence of Borel probability laws on $B_X$ (with separable supports) whose independent realization is relatively weakly compact in $L^1$ must remain conditionally (respectively, relatively) weakly compact. Applied to the entire finite-exponent family of $p$-Talagrand dyadic-tree duals $E_p^*$ ($1 \le p < \infty$) over both $\mathbb{R}$ and $\mathbb{C}$, this establishes an exact purely-atomic dichotomy for every $\sigma$-finite positive measure $\mu$: $L^1(\mu, E_p^*)$ is SWCG, or even embeds into an SCWCG space, if and only if $\mu$ is purely atomic, contrasting sharply with full stability at $p=\infty$ ($E_\infty^* = \ell^1(\mathcal{T})$ on the binary tree $\mathcal{T}$). Yet for our independent $E_p^*$-valued test sequence, the individual marginal laws converge weak-star to the Dirac mass $\delta_0$ on the unit ball of the bidual $(E_p^*)^{**}$, showing that the obstruction is strictly multi-marginal. As consequences, we obtain non-metrizable Mackey duals, projective tensor product non-stability, and separable weakly compactly generated (WCG), weakly sequentially complete examples outside SCWCG. Parts of the results are verified in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{Public chronology (UTC):
+\begin{itemize}[leftmargin=1.0em,topsep=0pt,itemsep=0pt,parsep=0pt]
+\raggedright
+\item \textbf{2026-12-07, 06:43 UTC (\texttt{v1.00}, GitHub):} \url{https://github.com/david44hello/paper_swcg_lebesgue_bochner_obstructions/tree/v1.00}
+\item \textbf{2026-12-07, 06:48 UTC (\texttt{v1.00}, Zenodo):} \href{https://doi.org/10.5281/zenodo.24918232}{doi:10.5281/zenodo.24918232} (latest at \href{https://doi.org/10.5281/zenodo.24918231}{doi:10.5281/zenodo.24918231} and Hexagon \url{https://hexagonmath.org/2612.00660} with \href{https://github.com/david44hello/paper_swcg_lebesgue_bochner_obstructions/tree/main/timestamps}{timestamp proofs} on GitHub).
+\end{itemize}}
+\footnotetext[2]{We verify in Lean the non-embeddability of Bochner spaces of Talagrand duals into SWCG or SCWCG spaces for non-purely-atomic sigma-finite measures. Verified in Lean~4 from Lean's three standard axioms alone, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000022&version=1} with Lean source at \url{https://github.com/david44hello/paper_swcg_lebesgue_bochner_obstructions/tree/v2.01/lean} --- Details: covers the necessity direction of Theorem~1.2 for $L^1(\mu, E_p^*)$ with $1 \le p < \infty$; the purely atomic converse and $p=\infty$ lie outside Lean.}
+\setcounter{footnote}{2}
 
 \section{Introduction and Main Results}\label{sec:intro}
 
@@ -796,7 +806,7 @@ Let $X$ be an SWCG Banach space over $\K \in \{\R, \C\}$. If $L^1([0,1], X)$ is 
 By Theorem~\ref{thm:master}(2), Conjecture~\ref{conj:swcg} would follow affirmatively if every relatively weakly compact subset $W \subseteq L^1([0,1], X)$ whose finite-partition rearrangement orbits obey the uniform Grothendieck double-limit bound of Theorem~\ref{thm:master}(2) for every $\varepsilon > 0$ must be a $\delta\mathcal{S}$-set.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \appendix
 \section{Concise Proofs of Supporting Classical Criteria}\label{app:classical}
